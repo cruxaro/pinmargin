@@ -73,7 +73,8 @@ export const mosfetFields = [
   ['channel', 'Channel polarity'], ['drain_voltage_v', 'Peak drain-source voltage magnitude (V)', [0, 10_000]],
   ['gate_peak_v', 'Peak gate-source voltage magnitude (V)', [0, 500]], ['gate_drive_v', 'Gate drive magnitude (V)', [.000001, 500]],
   ['load_ma', 'Continuous drain current magnitude (mA)', [.000001, 100_000]], ['rds_max_ohm', 'Maximum on-resistance (Ω)', [.000001, 1000]],
-  ['junction_c', 'On-resistance junction test point (°C)', [-100, 300]], ['junction_max_c', 'Maximum operating junction (°C)', [-100, 300]],
+  ['junction_c', 'On-resistance junction test point (°C)', [-100, 300]],
+  ['junction_min_c', 'Minimum operating junction (°C)', [-100, 300]], ['junction_max_c', 'Maximum operating junction (°C)', [-100, 300]],
   ['ambient_c', 'Ambient for current check (°C)', [-100, 300]], ['mounting', 'Current-rating mounting profile'],
 ];
 const fields = [...resistorFields, ...mosfetFields];
@@ -111,8 +112,11 @@ export function boardRow(input) {
   for (const [name, label, range] of fields) if (range) result[name] = numeric(input[name], label, range);
   requireValue(result.ambient_min_c === null || result.ambient_max_c === null || result.ambient_min_c <= result.ambient_max_c,
     'Minimum ambient must be at or below maximum ambient.');
-  requireValue(result.junction_c === null || result.junction_max_c === null || result.junction_c <= result.junction_max_c,
-    'The test-point junction must not exceed the declared maximum junction.');
+  requireValue(result.junction_min_c === null || result.junction_max_c === null || result.junction_min_c <= result.junction_max_c,
+    'Minimum operating junction must be at or below maximum operating junction.');
+  requireValue(result.junction_c === null || ((result.junction_min_c === null || result.junction_c >= result.junction_min_c) &&
+    (result.junction_max_c === null || result.junction_c <= result.junction_max_c)),
+    'The junction test point must be within the declared operating range.');
   requireValue(result.gate_peak_v === null || result.gate_drive_v === null || result.gate_peak_v >= result.gate_drive_v,
     'Peak gate voltage must be at least the gate drive.');
   return result;

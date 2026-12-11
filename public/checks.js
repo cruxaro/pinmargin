@@ -120,13 +120,19 @@ function mosfetChecks(board, part) {
   const m = part.specs;
   const name = value => value ? value.toUpperCase() + '-channel' : null;
   const items = [identity('channel', 'Channel polarity', name(board.channel), name(m.channel))];
-  const junctionFail = (board.junction_c != null && m.junction_min_c != null && board.junction_c < m.junction_min_c) ||
-    (board.junction_max_c != null && m.junction_max_c != null && board.junction_max_c >= m.junction_max_c);
-  const junctionKnown = [board.junction_c, board.junction_max_c, m.junction_min_c, m.junction_max_c].every(value => value != null);
+  const tooCold = m.junction_min_c != null && [board.junction_min_c, board.junction_c]
+    .some(value => value != null && value < m.junction_min_c);
+  const tooHot = m.junction_max_c != null && [board.junction_max_c, board.junction_c]
+    .some(value => value != null && value >= m.junction_max_c);
+  const junctionFail = tooCold || tooHot;
+  const junctionKnown = [board.junction_min_c, board.junction_max_c, m.junction_min_c, m.junction_max_c]
+    .every(value => value != null);
   items.push(result('junction', 'Junction temperature', junctionFail ? 'fail' : junctionKnown ? 'pass' : 'unknown',
-    fmt(board.junction_c, '°C test point') + ' · ' + fmt(board.junction_max_c, '°C max'),
+    fmt(board.junction_min_c) + ' to ' + fmt(board.junction_max_c, '°C'),
     fmt(m.junction_min_c) + ' to ' + fmt(m.junction_max_c, '°C'),
-    'The test point needs a known lower bound and the operating maximum must stay below the ceiling.'));
+    tooCold ? 'A declared junction value is below the candidate minimum.' : tooHot ?
+      'A declared junction value reaches or exceeds the candidate ceiling.' :
+      'Both operating endpoints must be known. The maximum must stay below the candidate ceiling.'));
   const comparable = board.channel && board.channel === m.channel;
   items.push(conditionedVoltage('drain', 'Drain-source stress ceiling', board.drain_voltage_v, board.junction_max_c, m.drain, comparable),
     conditionedVoltage('gate', 'Gate-source stress ceiling', board.gate_peak_v, board.junction_max_c, m.gate, comparable));

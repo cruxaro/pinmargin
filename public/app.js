@@ -11,6 +11,7 @@ let curated = [], custom = [], bom = [], evaluations = [];
 let boardIndex = 0, selected = '', item;
 let importBom = 0, importCatalog = 0;
 let ready = false;
+let editSession = null;
 
 function node(tag, className, ...contents) {
   const result = document.createElement(tag);
@@ -165,6 +166,7 @@ function updateEditor() {
 }
 $('edit').addEventListener('click', () => {
   const row = bom[boardIndex];
+  editSession = { index: boardIndex, row };
   $('edit-reference').textContent = row.reference + (row.value ? ' · ' + row.value : '');
   $('editor-error').textContent = '';
   $('common-fields').replaceChildren(...commonFields.map(spec => field(spec, row)));
@@ -174,17 +176,28 @@ $('edit').addEventListener('click', () => {
   updateEditor();
   editor.showModal();
 });
-$('cancel').addEventListener('click', () => editor.close());
+function closeEditor() {
+  editSession = null;
+  if (editor.open) editor.close();
+}
+editor.addEventListener('close', () => { if (!editor.open) editSession = null; });
+$('cancel').addEventListener('click', closeEditor);
 $('edit-form').addEventListener('submit', event => {
   event.preventDefault();
-  const previous = bom[boardIndex];
+  const session = editSession;
+  if (!session || session.index !== boardIndex || session.row !== bom[session.index]) {
+    closeEditor();
+    announce('The BOM selection changed. Reopen requirements for the current row.', true);
+    return;
+  }
+  const previous = session.row;
   const entered = Object.fromEntries(new FormData(event.currentTarget));
   try {
     const next = boardRow({ reference: previous.reference, quantity: previous.quantity,
       original_mpn: previous.original_mpn, value: previous.value, note: previous.note, ...entered });
-    bom[boardIndex] = next;
-    selectBoard(boardIndex, selected);
-    editor.close();
+    bom[session.index] = next;
+    selectBoard(session.index, selected);
+    closeEditor();
     announce('Requirements saved.');
   } catch (error) { $('editor-error').textContent = error.message; }
 });
@@ -213,6 +226,7 @@ for (const [name, reader] of [['bom', readBom], ['catalog', readCatalog]]) {
       if (raw === null || !current()) return;
       const next = reader(raw);
       if (name === 'bom') {
+        closeEditor();
         bom = next;
         resetFilters();
         selectBoard(0);
@@ -234,7 +248,9 @@ async function sample() {
     if (!response.ok) throw new Error('The sample BOM is unavailable.');
     const raw = await response.text();
     if (turn !== importBom) return;
-    bom = readBom(raw);
+    const next = readBom(raw);
+    closeEditor();
+    bom = next;
     resetFilters();
     selectBoard(0, 'bss138ak-q');
     announce('');

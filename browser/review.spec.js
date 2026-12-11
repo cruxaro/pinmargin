@@ -18,6 +18,7 @@ test('desktop shows proven stress conditions, physical lookalikes and unknown ev
   await expect(review(page).getByRole('heading', { name: 'BSS138AK-Q', exact: true })).toBeVisible();
   await expect(verdict(page)).toHaveText('Matches stated checks');
   await expect(check(page, 'Guaranteed on-resistance')).toContainText('3 Ω maximum');
+  await expect(check(page, 'Junction temperature')).toContainText('25 to 25 °C');
   await expect(review(page).getByRole('link', { name: 'Datasheet', exact: true })).toHaveAttribute('href', /BSS138AK-Q\.pdf$/);
   await accessibility(page);
   await page.screenshot({ path: info.outputPath('pinmargin-desktop.png'), fullPage: true });
@@ -38,6 +39,7 @@ test('desktop shows proven stress conditions, physical lookalikes and unknown ev
   expect(file.suggestedFilename()).toBe('pinmargin-review.json');
   const report = JSON.parse(await readFile(await file.path(), 'utf8'));
   expect(report.board.gate_drive_v).toBe(3.3);
+  expect(report.board.junction_min_c).toBe(25);
   expect(report.candidate.mpn).toBe('BSS138AK-Q');
   expect(report.verdict).toBe('unknown');
   expect(report.checks.find(row => row.id === 'on-resistance').status).toBe('unknown');
@@ -84,6 +86,34 @@ test('narrow layout imports a catalog and ordinary BOM, then edits missing board
     await expect(check(page, 'Initial resistance window')).toContainText('9950–10050 Ω');
     expect(requests.filter(url => !url.startsWith('http://127.0.0.1:8088/'))).toEqual([]);
   } finally { await context.close(); }
+});
+
+test('a BOM replacement closes the editor without applying pending changes to a different row', async ({ page }) => {
+  await page.goto('/');
+  await expect(verdict(page)).toHaveText('Matches stated checks');
+  await page.evaluate(() => {
+    const original = File.prototype.arrayBuffer;
+    const pending = new Promise(resolve => { window.completeBoardRead = resolve; });
+    File.prototype.arrayBuffer = async function () {
+      if (this.name === 'replace.csv') await pending;
+      return original.call(this);
+    };
+  });
+  const choose = page.waitForEvent('filechooser');
+  await page.getByRole('button', { name: 'Import BOM', exact: true }).click();
+  await (await choose).setFiles({ name: 'replace.csv', mimeType: 'text/csv', buffer: Buffer.from('Reference,Value\nR99,4.7k\n') });
+  const edit = page.getByRole('button', { name: 'Edit requirements', exact: true });
+  const dialog = page.getByRole('dialog');
+  await edit.click();
+  await expect(dialog.getByText(/^Q3/)).toBeVisible();
+  await dialog.getByLabel('Package', { exact: true }).fill('stale package');
+  await page.evaluate(() => window.completeBoardRead());
+
+  await expect(page.getByRole('status')).toHaveText('BOM loaded.');
+  await expect(dialog).toBeHidden();
+  await edit.click();
+  await expect(dialog.getByText(/^R99/)).toBeVisible();
+  await expect(dialog.getByLabel('Package', { exact: true })).toHaveValue('');
 });
 
 test('the local server exposes fixed files and rejects unrelated hosts and writes', async ({ request }) => {

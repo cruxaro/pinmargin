@@ -50,6 +50,22 @@ test('absent test conditions, mounting and worst-case junction do not extrapolat
   assert.equal(condition(rating, 'drain').status, 'fail');
 });
 
+test('junction range needs an explicit cold endpoint distinct from the characterization point', () => {
+  const candidate = get('BSS138AK-Q');
+  const unknown = evaluate(boardRow({ ...switchBoard, junction_min_c: '' }), candidate);
+  assert.equal(condition(unknown, 'junction').status, 'unknown');
+  assert.equal(condition(unknown, 'on-resistance').status, 'pass');
+  assert.equal(unknown.verdict, 'unknown');
+
+  const cold = evaluate(boardRow({ ...switchBoard, junction_min_c: -56 }), candidate);
+  assert.equal(condition(cold, 'junction').status, 'fail');
+  assert.equal(condition(cold, 'junction').required, '-56 to 25 °C');
+  assert.equal(cold.verdict, 'incompatible');
+  assert.equal(condition(evaluate(boardRow({ ...switchBoard, junction_min_c: -55 }), candidate), 'junction').status, 'pass');
+  assert.throws(() => boardRow({ ...switchBoard, junction_min_c: 26 }), /Minimum operating junction/);
+  assert.throws(() => boardRow({ ...switchBoard, junction_min_c: 0, junction_c: -1 }), /test point must be within/);
+});
+
 test('three real resistors separate tolerance from package and footprint failures', () => {
   const tighter = evaluate(divider, get('ERJ3RBD1002V'));
   assert.equal(tighter.verdict, 'matches');

@@ -27,7 +27,7 @@ MOSFET rows support:
 - `channel` as `n` or `p`. Voltage and current fields use magnitudes in either channel.
 - `drain_voltage_v` and `gate_peak_v` for peak stress, and `gate_drive_v` for the on-state drive.
 - `load_ma` and `rds_max_ohm` for continuous current and maximum on-resistance.
-- `junction_c` for the comparable on-resistance test point and `junction_max_c` for the declared worst case. If the test point does not cover the worst case, the on-resistance result is unknown.
+- `junction_min_c` and `junction_max_c` for the declared minimum and maximum operating junction temperatures. Both are needed to pass the range check. Specify `junction_c` separately as the on-resistance test point within that range. If the point does not cover the maximum, the on-resistance result is unknown.
 - `ambient_c` and `mounting` for the continuous-current test conditions. The curated profile `nexperia-fr4-drain-1cm2` denotes the single-sided tin-plated FR4 test board with a 1 cm² drain mounting pad from the cited datasheets.
 
 The original MPN is context. It does not supply missing conditions or constraints on its own. The browser editor can fill them after import.
