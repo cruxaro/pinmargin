@@ -1,0 +1,329 @@
+{
+  "version": 1,
+  "parts": [
+    {
+      "id": "2n7002ak-q",
+      "mpn": "2N7002AK-Q",
+      "manufacturer": "Nexperia",
+      "kind": "mosfet",
+      "package": "SOT23",
+      "footprints": [
+        "Package_TO_SOT_SMD:SOT-23"
+      ],
+      "pins": {
+        "1": "gate",
+        "2": "source",
+        "3": "drain"
+      },
+      "source": {
+        "datasheet": "https://assets.nexperia.com/documents/data-sheet/2N7002AK-Q.pdf",
+        "note": "Tables 2, 3, 5 and 7. Current evidence uses Table 5 note 1. Voltage evidence is recorded for the 25 °C comparison."
+      },
+      "specs": {
+        "channel": "n",
+        "junction_min_c": -55,
+        "junction_max_c": 175,
+        "drain": {
+          "max_v": 60,
+          "at_junction_c": 25
+        },
+        "gate": {
+          "max_v": 20,
+          "at_junction_c": 25
+        },
+        "current": [
+          {
+            "gate_v": 10,
+            "ambient_c": 25,
+            "mounting": "nexperia-fr4-drain-1cm2",
+            "max_ma": 240
+          },
+          {
+            "gate_v": 10,
+            "ambient_c": 100,
+            "mounting": "nexperia-fr4-drain-1cm2",
+            "max_ma": 170
+          }
+        ],
+        "on_resistance": [
+          {
+            "gate_v": 10,
+            "load_ma": 100,
+            "junction_c": 25,
+            "max_ohm": 3
+          },
+          {
+            "gate_v": 10,
+            "load_ma": 100,
+            "junction_c": 175,
+            "max_ohm": 6.7
+          },
+          {
+            "gate_v": 5,
+            "load_ma": 50,
+            "junction_c": 25,
+            "max_ohm": 3.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "bss138ak-q",
+      "mpn": "BSS138AK-Q",
+      "manufacturer": "Nexperia",
+      "kind": "mosfet",
+      "package": "SOT23",
+      "footprints": [
+        "Package_TO_SOT_SMD:SOT-23"
+      ],
+      "pins": {
+        "1": "gate",
+        "2": "source",
+        "3": "drain"
+      },
+      "source": {
+        "datasheet": "https://assets.nexperia.com/documents/data-sheet/BSS138AK-Q.pdf",
+        "note": "Tables 2, 3, 5 and 7. Current evidence uses Table 5 note 1. Voltage evidence is recorded for the 25 °C comparison."
+      },
+      "specs": {
+        "channel": "n",
+        "junction_min_c": -55,
+        "junction_max_c": 175,
+        "drain": {
+          "max_v": 60,
+          "at_junction_c": 25
+        },
+        "gate": {
+          "max_v": 20,
+          "at_junction_c": 25
+        },
+        "current": [
+          {
+            "gate_v": 10,
+            "ambient_c": 25,
+            "mounting": "nexperia-fr4-drain-1cm2",
+            "max_ma": 250
+          },
+          {
+            "gate_v": 10,
+            "ambient_c": 100,
+            "mounting": "nexperia-fr4-drain-1cm2",
+            "max_ma": 180
+          }
+        ],
+        "on_resistance": [
+          {
+            "gate_v": 10,
+            "load_ma": 100,
+            "junction_c": 25,
+            "max_ohm": 3
+          },
+          {
+            "gate_v": 10,
+            "load_ma": 100,
+            "junction_c": 175,
+            "max_ohm": 6.3
+          },
+          {
+            "gate_v": 4.5,
+            "load_ma": 50,
+            "junction_c": 25,
+            "max_ohm": 3.9
+          },
+          {
+            "gate_v": 2.5,
+            "load_ma": 10,
+            "junction_c": 25,
+            "max_ohm": 12
+          }
+        ]
+      }
+    },
+    {
+      "id": "bss84ak",
+      "mpn": "BSS84AK",
+      "manufacturer": "Nexperia",
+      "kind": "mosfet",
+      "package": "SOT23",
+      "footprints": [
+        "Package_TO_SOT_SMD:SOT-23"
+      ],
+      "pins": {
+        "1": "gate",
+        "2": "source",
+        "3": "drain"
+      },
+      "source": {
+        "datasheet": "https://assets.nexperia.com/documents/data-sheet/BSS84AK.pdf",
+        "note": "Tables 2, 3, 5 and 7. Current evidence uses Table 5 note 1. Voltage evidence is recorded for the 25 °C comparison."
+      },
+      "specs": {
+        "channel": "p",
+        "junction_min_c": -55,
+        "junction_max_c": 150,
+        "drain": {
+          "max_v": 50,
+          "at_junction_c": 25
+        },
+        "gate": {
+          "max_v": 20,
+          "at_junction_c": 25
+        },
+        "current": [
+          {
+            "gate_v": 10,
+            "ambient_c": 25,
+            "mounting": "nexperia-fr4-drain-1cm2",
+            "max_ma": 180
+          },
+          {
+            "gate_v": 10,
+            "ambient_c": 100,
+            "mounting": "nexperia-fr4-drain-1cm2",
+            "max_ma": 120
+          }
+        ],
+        "on_resistance": [
+          {
+            "gate_v": 10,
+            "load_ma": 100,
+            "junction_c": 25,
+            "max_ohm": 7.5
+          },
+          {
+            "gate_v": 10,
+            "load_ma": 100,
+            "junction_c": 150,
+            "max_ohm": 13.5
+          },
+          {
+            "gate_v": 5,
+            "load_ma": 100,
+            "junction_c": 25,
+            "max_ohm": 8.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "erj3ekf1002v",
+      "mpn": "ERJ3EKF1002V",
+      "manufacturer": "Panasonic",
+      "kind": "resistor",
+      "package": "0603",
+      "footprints": [
+        "Resistor_SMD:R_0603_1608Metric"
+      ],
+      "pins": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "source": {
+        "datasheet": "https://industrial.panasonic.com/cdbs/www-data/pdf/RDA0000/AOA0000C304.pdf#page=3",
+        "product": "https://industrial.panasonic.com/ww/products/pt/general-purpose-chip-resistors/models/ERJ3EKF1002V",
+        "note": "ERJ3EK ratings row and exact product page. The full-power ambient point is 70 °C with case below the category limit."
+      },
+      "specs": {
+        "resistance_ohm": 10000,
+        "tolerance_pct": 1,
+        "tcr_ppm_c": 100,
+        "ambient_min_c": -55,
+        "ambient_max_c": 155,
+        "case_limit_c": 155,
+        "element_max_v": 75,
+        "full_power_mw": 100,
+        "full_power_ambient_c": 70
+      }
+    },
+    {
+      "id": "erj3rbd1002v",
+      "mpn": "ERJ3RBD1002V",
+      "manufacturer": "Panasonic",
+      "kind": "resistor",
+      "package": "0603",
+      "footprints": [
+        "Resistor_SMD:R_0603_1608Metric"
+      ],
+      "pins": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "source": {
+        "datasheet": "https://industrial.panasonic.com/cdbs/www-data/pdf/RDA0000/AOA0000C304.pdf#page=2",
+        "product": "https://industrial.panasonic.com/ww/products/pt/general-purpose-chip-resistors/models/ERJ3RBD1002V",
+        "note": "ERJ3RB ratings row and exact product page. The full-power ambient point is 70 °C with case below the category limit."
+      },
+      "specs": {
+        "resistance_ohm": 10000,
+        "tolerance_pct": 0.5,
+        "tcr_ppm_c": 50,
+        "ambient_min_c": -55,
+        "ambient_max_c": 155,
+        "case_limit_c": 155,
+        "element_max_v": 75,
+        "full_power_mw": 100,
+        "full_power_ambient_c": 70
+      }
+    },
+    {
+      "id": "erj3geyj103v",
+      "mpn": "ERJ3GEYJ103V",
+      "manufacturer": "Panasonic",
+      "kind": "resistor",
+      "package": "0603",
+      "footprints": [
+        "Resistor_SMD:R_0603_1608Metric"
+      ],
+      "pins": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "source": {
+        "datasheet": "https://industrial.panasonic.com/cdbs/www-data/pdf/RDA0000/AOA0000C301.pdf#page=2",
+        "product": "https://industrial.panasonic.com/ww/products/pt/general-purpose-chip-resistors/models/ERJ3GEYJ103V",
+        "note": "ERJ3G ratings row and exact product page. The full-power ambient point is 70 °C with case below the category limit."
+      },
+      "specs": {
+        "resistance_ohm": 10000,
+        "tolerance_pct": 5,
+        "tcr_ppm_c": 200,
+        "ambient_min_c": -55,
+        "ambient_max_c": 155,
+        "case_limit_c": 155,
+        "element_max_v": 75,
+        "full_power_mw": 100,
+        "full_power_ambient_c": 70
+      }
+    },
+    {
+      "id": "erj6enf1002v",
+      "mpn": "ERJ6ENF1002V",
+      "manufacturer": "Panasonic",
+      "kind": "resistor",
+      "package": "0805",
+      "footprints": [
+        "Resistor_SMD:R_0805_2012Metric"
+      ],
+      "pins": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "source": {
+        "datasheet": "https://industrial.panasonic.com/cdbs/www-data/pdf/RDA0000/AOA0000C304.pdf#page=3",
+        "product": "https://industrial.panasonic.com/ww/products/pt/general-purpose-chip-resistors/models/ERJ6ENF1002V",
+        "note": "ERJ6EN ratings row and exact product page. The full-power ambient point is 70 °C with case below the category limit."
+      },
+      "specs": {
+        "resistance_ohm": 10000,
+        "tolerance_pct": 1,
+        "tcr_ppm_c": 100,
+        "ambient_min_c": -55,
+        "ambient_max_c": 155,
+        "case_limit_c": 155,
+        "element_max_v": 150,
+        "full_power_mw": 125,
+        "full_power_ambient_c": 70
+      }
+    }
+  ]
+}

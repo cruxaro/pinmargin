@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "parts": [
+    {
+      "id": "sample-swapped-pads",
+      "mpn": "DEMO-SWAPPED-PADS",
+      "manufacturer": "Fictional part",
+      "kind": "mosfet",
+      "package": "SOT23",
+      "footprints": [
+        "Package_TO_SOT_SMD:SOT-23"
+      ],
+      "pins": {
+        "1": "gate",
+        "2": "drain",
+        "3": "source"
+      },
+      "source": null,
+      "specs": {
+        "channel": "n",
+        "junction_min_c": -55,
+        "junction_max_c": 175,
+        "drain": {
+          "max_v": 60,
+          "at_junction_c": 25
+        },
+        "gate": {
+          "max_v": 20,
+          "at_junction_c": 25
+        },
+        "current": [
+          {
+            "gate_v": 10,
+            "ambient_c": 25,
+            "mounting": "nexperia-fr4-drain-1cm2",
+            "max_ma": 250
+          },
+          {
+            "gate_v": 10,
+            "ambient_c": 100,
+            "mounting": "nexperia-fr4-drain-1cm2",
+            "max_ma": 180
+          }
+        ],
+        "on_resistance": [
+          {
+            "gate_v": 10,
+            "load_ma": 100,
+            "junction_c": 25,
+            "max_ohm": 3
+          },
+          {
+            "gate_v": 10,
+            "load_ma": 100,
+            "junction_c": 175,
+            "max_ohm": 6.3
+          },
+          {
+            "gate_v": 4.5,
+            "load_ma": 50,
+            "junction_c": 25,
+            "max_ohm": 3.9
+          },
+          {
+            "gate_v": 2.5,
+            "load_ma": 10,
+            "junction_c": 25,
+            "max_ohm": 12
+          }
+        ]
+      }
+    },
+    {
+      "id": "sample-uncharacterized",
+      "mpn": "DEMO-UNCHARACTERIZED",
+      "manufacturer": "Fictional part",
+      "kind": "mosfet",
+      "package": "SOT23",
+      "footprints": [
+        "Package_TO_SOT_SMD:SOT-23"
+      ],
+      "pins": {
+        "1": "gate",
+        "2": "source",
+        "3": "drain"
+      },
+      "specs": {
+        "channel": "n"
+      }
+    }
+  ]
+}
