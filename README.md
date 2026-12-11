@@ -2,6 +2,10 @@
 
 Review proposed PCB substitutions against the board's own requirements. Pinmargin checks declared footprints and pin roles, explains tolerance and rating limits, and identifies the conditions or evidence a reviewer still needs.
 
+![Pinmargin desktop showing the board, candidate pin roles, and individual checks](docs/screenshots/desktop.png)
+
+[Opposite-channel example](docs/screenshots/incompatible.png) · [Narrow layout](docs/screenshots/narrow.png)
+
 ## Run
 
 Install Node.js 24 or newer. There are no runtime package dependencies.
