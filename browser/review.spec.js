@@ -8,7 +8,7 @@ async function accessibility(page) {
 }
 const verdict = page => page.locator('.comparison-title .chip');
 const review = page => page.getByRole('region', { name: 'Compatibility evidence' });
-const check = (page, label) => review(page).getByRole('row').filter({ hasText: label });
+const check = (page, label) => review(page).getByRole('row').filter({ has: page.getByText(label, { exact: true }) });
 
 test('desktop shows proven stress conditions, physical lookalikes and unknown evidence', async ({ page }, info) => {
   const errors = [];
