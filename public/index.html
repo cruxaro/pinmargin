@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#18292c">
+  <title>Pinmargin — PCB substitution review</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <div class="brand"><span class="mark" aria-hidden="true"></span>Pinmargin</div>
+    <div class="actions">
+      <button type="button" id="sample">Load example</button>
+      <button type="button" id="catalog-pick">Import catalog</button>
+      <button type="button" class="primary" id="bom-pick">Import BOM</button>
+      <input type="file" id="catalog-file" accept=".json,application/json" hidden aria-label="Catalog JSON file">
+      <input type="file" id="bom-file" accept=".csv,text/csv" hidden aria-label="BOM CSV file">
+    </div>
+  </header>
+  <main>
+    <header class="intro">
+      <div><p class="kicker">PCB substitution workbench</p><h1>Component review</h1><p id="work-label"></p></div>
+      <button type="button" id="export" disabled>Export review</button>
+    </header>
+    <p id="status" class="status" role="status"></p>
+    <div class="grid">
+      <section class="pane bom" aria-labelledby="bom-heading">
+        <header class="pane-title"><h2 id="bom-heading">Bill of materials</h2><span id="row-count"></span></header>
+        <div id="board-list" class="lines"></div>
+      </section>
+      <section class="pane candidates" aria-labelledby="parts-heading">
+        <header class="pane-title"><h2 id="parts-heading">Candidates</h2><span id="part-count"></span></header>
+        <form class="filters" id="filters">
+          <label for="search">Search parts</label><input id="search" type="search" placeholder="Part number or maker">
+          <label for="filter">Verdict</label><select id="filter">
+            <option value="all">All candidates</option>
+            <option value="matches">Matches checks</option>
+            <option value="unknown">Needs evidence</option>
+            <option value="incompatible">Incompatible</option>
+          </select>
+        </form>
+        <div id="candidate-list" class="lines"></div>
+      </section>
+      <section class="pane evidence" aria-labelledby="evidence-heading">
+        <header class="pane-title"><h2 id="evidence-heading">Compatibility evidence</h2><button id="edit" type="button" disabled>Edit requirements</button></header>
+        <div id="detail"></div>
+      </section>
+    </div>
+  </main>
+  <dialog id="editor" aria-labelledby="edit-heading">
+    <form id="edit-form">
+      <h2 id="edit-heading">Edit board requirements</h2>
+      <p id="edit-reference" class="hint"></p>
+      <div id="common-fields" class="fields"></div>
+      <fieldset id="resistor-fields"><legend>Resistor operating conditions</legend><div class="fields"></div></fieldset>
+      <fieldset id="mosfet-fields"><legend>MOSFET operating conditions</legend><div class="fields"></div></fieldset>
+      <p class="hint">Blank fields remain unknown. Enter operating values from the board design or measurements.</p>
+      <p id="editor-error" role="alert"></p>
+      <div class="dialog-actions"><button id="cancel" type="button">Cancel</button><button class="primary" type="submit">Save requirements</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

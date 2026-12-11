@@ -1,0 +1,9 @@
+import { defineConfig } from '@playwright/test';
+
+export default defineConfig({
+  testDir: './browser',
+  workers: 1,
+  timeout: 35_000,
+  use: { baseURL: 'http://127.0.0.1:8088', browserName: 'chromium', actionTimeout: 6500, trace: 'retain-on-failure' },
+  webServer: { command: 'node server.js', url: 'http://127.0.0.1:8088', env: { PORT: '8088' }, reuseExistingServer: false },
+});
