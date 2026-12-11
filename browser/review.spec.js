@@ -26,6 +26,7 @@ test('desktop shows proven stress conditions, physical lookalikes and unknown ev
   await expect(verdict(page)).toHaveText('Incompatible');
   await expect(check(page, 'Pin roles').getByText('Pass', { exact: true })).toBeVisible();
   await expect(check(page, 'Channel polarity').getByText('Fail', { exact: true })).toBeVisible();
+  await expect(check(page, 'Drain-source stress ceiling')).toContainText('50 V at 25 °C junction');
   await page.screenshot({ path: info.outputPath('pinmargin-incompatible.png'), fullPage: true });
 
   await page.getByRole('button', { name: /^Q7/ }).click();
@@ -60,7 +61,7 @@ test('narrow layout imports a catalog and ordinary BOM, then edits missing board
     await page.getByRole('button', { name: 'Import catalog', exact: true }).click();
     await (await catalogChoice).setFiles('examples/custom-catalog.json');
     await expect(page.getByRole('status')).toHaveText('2 catalog parts loaded.');
-    await page.getByRole('searchbox', { name: 'Search parts' }).fill('SWAPPED');
+    await page.getByRole('searchbox', { name: 'Search all families' }).fill('SWAPPED');
     await page.getByRole('button', { name: /^DEMO-SWAPPED-PADS/ }).click();
     await expect(check(page, 'Pin roles').getByText('Fail', { exact: true })).toBeVisible();
 

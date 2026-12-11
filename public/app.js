@@ -55,7 +55,9 @@ function activeCatalog() {
 function renderCandidates() {
   const needle = $('search').value.trim().toLowerCase();
   const verdict = $('filter').value;
+  const family = bom[boardIndex]?.kind;
   const visible = evaluations.filter(row => (verdict === 'all' || verdict === row.verdict) &&
+    (needle || !family || row.part.kind === family) &&
     (!needle || [row.part.mpn, row.part.manufacturer].some(value => value?.toLowerCase().includes(needle))));
   $('part-count').textContent = String(visible.length);
   $('candidate-list').replaceChildren(...(visible.length ? visible.map(row => {
@@ -68,7 +70,7 @@ function renderCandidates() {
 }
 
 function table(checks) {
-  const head = node('thead', '', node('tr', '', ['Check', 'Board requires', 'Candidate evidence', 'Result'].map(text => {
+  const head = node('thead', '', node('tr', '', ['Check', 'Result', 'Board requires', 'Candidate evidence'].map(text => {
     const label = node('th', '', text);
     label.scope = 'col';
     return label;
@@ -76,8 +78,8 @@ function table(checks) {
   const body = node('tbody', '', checks.map(row => {
     const title = node('th', '', node('strong', '', row.label), node('p', 'check-help', row.explanation));
     title.scope = 'row';
-    return node('tr', '', title, node('td', '', row.required), node('td', '', row.available), node('td', '', node('span', 'chip ' +
-      row.status, checkLabel[row.status])));
+    return node('tr', '', title, node('td', 'row-result', node('span', 'chip ' + row.status, checkLabel[row.status])),
+      node('td', '', row.required), node('td', '', row.available));
   }));
   const wrapped = node('div', 'table-scroll', node('table', '', head, body));
   wrapped.tabIndex = 0;

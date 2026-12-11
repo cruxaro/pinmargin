@@ -94,7 +94,7 @@ table { width: 100%; border-collapse: collapse; text-align: left; font-size: .83
 th, td { vertical-align: top; border-top: 1px solid var(--line); padding: 6px 9px; overflow-wrap: anywhere; }
 thead { background: #e9eee7; }
 tbody th { width: 34%; font-weight: 550; }
-tbody td:last-child { min-width: 73px; }
+.row-result { width: 82px; min-width: 82px; white-space: nowrap; }
 .check-help { margin-top: 2px; font-weight: 400; font-size: .72rem; }
 .source { border-top: 1px solid var(--line); padding: 8px 12px 0; }
 .source-links { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -129,7 +129,7 @@ legend { color: var(--muted); font-weight: 650; font-size: .83rem; padding: 0 4p
   .grid { grid-template-columns: minmax(0,1fr); gap: 9px; }
   .evidence { grid-column: auto; }
   .line { padding-block: 5px; }
-  .lines { max-height: 182px; }
+  .lines { max-height: 224px; }
   .table-hint { display: block; padding: 4px 9px; }
   table { min-width: 530px; }
   td, th { padding-inline: 6px; }

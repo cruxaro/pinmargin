@@ -107,27 +107,29 @@ function resistorChecks(board, part) {
   return items;
 }
 
-function conditionedVoltage(id, label, value, junction, evidence) {
-  const applicable = evidence && junction != null && junction === evidence.at_junction_c;
+function conditionedVoltage(id, label, value, junction, evidence, comparable) {
+  const applicable = comparable && evidence && junction != null && junction === evidence.at_junction_c;
   return result(id, label, value == null || !applicable ? 'unknown' : status(value < evidence.max_v),
     fmt(value, 'V') + ' at ' + fmt(junction, '°C junction'),
     evidence ? fmt(evidence.max_v, 'V') + ' at ' + fmt(evidence.at_junction_c, '°C junction') : 'No rating',
-    applicable ? 'Compares the stated stress against the datasheet ceiling at the same junction point.' :
+    !comparable ? 'The absolute magnitude does not qualify a replacement with a different or unknown channel.' :
+      applicable ? 'Compares the stated stress against the datasheet ceiling at the same junction point.' :
       'This recorded stress ceiling requires a matching worst-case junction point.');
 }
 function mosfetChecks(board, part) {
   const m = part.specs;
-  const items = [identity('channel', 'Channel polarity', board.channel, m.channel)];
+  const name = value => value ? value.toUpperCase() + '-channel' : null;
+  const items = [identity('channel', 'Channel polarity', name(board.channel), name(m.channel))];
   const junctionFail = (board.junction_c != null && m.junction_min_c != null && board.junction_c < m.junction_min_c) ||
     (board.junction_max_c != null && m.junction_max_c != null && board.junction_max_c >= m.junction_max_c);
   const junctionKnown = [board.junction_c, board.junction_max_c, m.junction_min_c, m.junction_max_c].every(value => value != null);
   items.push(result('junction', 'Junction temperature', junctionFail ? 'fail' : junctionKnown ? 'pass' : 'unknown',
-    fmt(board.junction_c) + ' test point · ' + fmt(board.junction_max_c, '°C max'),
+    fmt(board.junction_c, '°C test point') + ' · ' + fmt(board.junction_max_c, '°C max'),
     fmt(m.junction_min_c) + ' to ' + fmt(m.junction_max_c, '°C'),
     'The test point needs a known lower bound and the operating maximum must stay below the ceiling.'));
   const comparable = board.channel && board.channel === m.channel;
-  items.push(conditionedVoltage('drain', 'Drain-source stress ceiling', board.drain_voltage_v, board.junction_max_c, comparable ? m.drain : null),
-    conditionedVoltage('gate', 'Gate-source stress ceiling', board.gate_peak_v, board.junction_max_c, comparable ? m.gate : null));
+  items.push(conditionedVoltage('drain', 'Drain-source stress ceiling', board.drain_voltage_v, board.junction_max_c, m.drain, comparable),
+    conditionedVoltage('gate', 'Gate-source stress ceiling', board.gate_peak_v, board.junction_max_c, m.gate, comparable));
   const continuous = comparable ? m.current.find(point => point.gate_v === board.gate_drive_v && point.ambient_c === board.ambient_c &&
     point.mounting === board.mounting) : undefined;
   items.push(result('current', 'Continuous drain-current ceiling', !continuous || board.load_ma == null ? 'unknown' : status(board.load_ma < continuous.max_ma),
