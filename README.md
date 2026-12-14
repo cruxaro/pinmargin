@@ -10,10 +10,9 @@ Review proposed PCB substitutions against the board's own requirements. Pinmargi
 
 Install Node.js 24 or newer. There are no runtime package dependencies.
 
-Sign in to GitHub CLI with an account that has access to the private repository.
 
 ```sh
-gh repo clone cruxaro/pinmargin
+git clone https://github.com/cruxaro/pinmargin.git
 cd pinmargin
 npm start
 ```
